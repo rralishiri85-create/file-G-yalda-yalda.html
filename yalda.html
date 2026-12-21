@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>کارت تبریک شب یلدا</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Tahoma, sans-serif;
+  background: linear-gradient(135deg, #18051f, #640b26, #17051c);
+  color: white;
+  text-align: center;
+}
+
+.card {
+  width: 90%;
+  max-width: 430px;
+  padding: 35px 20px;
+  border: 2px solid #f5bd55;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 35px #e63c5533;
+}
+
+h1 {
+  color: #ffd36a;
+  font-size: 30px;
+}
+
+.fruits {
+  font-size: 65px;
+  margin: 25px 0;
+  animation: bounce 2s infinite;
+}
+
+p {
+  font-size: 18px;
+  line-height: 2;
+}
+
+button {
+  background: #d92745;
+  color: white;
+  border: none;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #ff4562;
+}
+
+#message {
+  display: none;
+  color: #ffe39a;
+  margin-top: 20px;
+  line-height: 2;
+}
+
+#snow{
+  position:fixed;
+  inset:0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index:5;
+}
+
+.snowflake {
+  position: absolute;
+  top: -20px;
+  color: white;
+  opacity: 0.85;
+  user-select: none;
+  animation-name: snowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  text-shadow: 0 0 6px rgba(255,255,255,0.7);
+}
+@keyframes snowfall{
+  to{
+    transform: 
+    translate3d(var(--drift),110vh,0)
+    rotate(360deg);
+  }
+}
+
+
+
+@keyframes bounce {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+</style>
+</head>
+
+<body>
+
+  <div id="snow"></div>
+<div class="card">
+  <h1>🍉 شب یلدا مبارک 🍉</h1>
+
+  <div class="fruits">🍉 ❤️ 🍎</div>
+
+  <p>
+    یلدا یعنی بهانه‌ای برای با هم بودن،
+    <br>
+    یعنی عشق، لبخند و خاطره‌های شیرین ❤️
+  </p>
+
+  <button onclick="showMessage()">
+   کلید کن🎁
+  </button>
+
+  <div id="message"> 
+  ☆ برآی ای صبح مشتاقان اگر نزدیک روز امد  
+    <br>
+  که بگرفت ای شب یلدا ملال از ماه و پروینم ☆
+    <br>
+    بلندترین شب سال هم می‌گذرد
+    <br>
+    امیدوارم تمام روزهایتان روشن و پر از شادی باشد.
+    <br>
+    یلدایتان  مبارک! ❤️
+
+    <br>
+    <br>
+    سازنده:ریحانه
+  </div>
+</div>
+
+<script>
+function showMessage() {
+  document.getElementById("message").style.display = "block";
+}
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 65; i++) {
+  const flake = document.createElement("span");
+  flake.className = "snowflake";
+  flake.textContent = "❄";
+
+  const size = Math.random() * 12 + 8;
+  const duration = Math.random() * 10 + 8;
+  const delay = Math.random() * -18;
+  const drift = (Math.random() * 100 - 50) + "px";
+
+  flake.style.left = Math.random() * 100 + "vw";
+  flake.style.fontSize = size + "px";
+  flake.style.animationDuration = duration + "s";
+  flake.style.animationDelay = delay + "s";
+  flake.style.setProperty("--drift", drift);
+
+  snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
